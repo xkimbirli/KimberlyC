@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Archivo } from "next/font/google";
 import NavBar from "../Components/NavBar/page";
+import GhostCursor from "@/components/GhostCursor";
 
 // "wdth" lets the headline stretch wide, like the reference
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
@@ -35,15 +36,10 @@ export default function ContactMe() {
 
   return (
     <div className={`${archivo.className} min-h-screen bg-[#131313] text-[#d8d2ce]`}>
-      <style>{`
-        @keyframes slide { to { transform: translateX(-50%); } }
-        .ticker { animation: slide 25s linear infinite; }
-        .spin-slow { animation: spin 12s linear infinite; }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        @media (prefers-reduced-motion: reduce) {
-          .ticker, .spin-slow { animation: none; }
-        }
-      `}</style>
+      {/* Ghost cursor covers the screen and never blocks clicks */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-40">
+        <GhostCursor color="#d8d2ce" />
+      </div>
 
       <main className="w-full overflow-x-clip">
         {/* Stays at the top while scrolling */}
@@ -58,12 +54,7 @@ export default function ContactMe() {
             className="px-4 pt-6 text-[clamp(2.5rem,12vw,12rem)] font-black uppercase leading-[0.88] tracking-tight sm:px-8"
           >
             <span className="block">Contact</span>
-            <span className="block">
-              me{" "}
-              <span aria-hidden="true" className="spin-slow inline-block font-normal">
-                *
-              </span>
-            </span>
+            <span className="block">me</span>
             <span className="block">&amp; say hi</span>
           </h1>
 
@@ -78,21 +69,6 @@ export default function ContactMe() {
             className="absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-t from-[#131313] to-transparent"
           />
         </section>
-
-        {/* Moving strip */}
-        <div aria-hidden="true" className="overflow-hidden bg-[#d8d2ce] py-4 text-[#131313]">
-          <div className="ticker flex w-max">
-            {[0, 1].map((copy) => (
-              <p
-                key={copy}
-                style={wide}
-                className="whitespace-nowrap text-2xl font-black uppercase sm:text-4xl"
-              >
-                {"Open to work * Let’s talk * Open to work * Let’s talk * ".replace(/\*/g, "✳\uFE0E")}
-              </p>
-            ))}
-          </div>
-        </div>
 
         {/* Email */}
         <section className="px-4 py-24 sm:px-8">

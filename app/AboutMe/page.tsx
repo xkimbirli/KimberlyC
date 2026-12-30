@@ -1,5 +1,8 @@
 import { Archivo } from "next/font/google";
 import NavBar from "../Components/NavBar/page";
+import WorkPhoto from "@/components/WorkPhoto";
+import ToolLoop from "@/components/ToolLoop";
+
 
 // Wide grotesque font, similar to the sample. "wdth" lets headings stretch wider.
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
@@ -10,7 +13,7 @@ const HERO_PHOTO = "/White.png";
 const PROFILE_PHOTO = "/niki.png";
 
 const designTools = ["Figma", "Canva", "CapCut", "Photoshop"];
-const devTools = ["VS Code", "GitHub", "Playwright", "Mabl", "Postman", "Jira"];
+const devTools = ["VS Code", "GitHub", "Playwright", "Mabl", "Postman", "Excel", "Google Sheet","Jira"];
 const toolGroups = [
   ["Design tools", designTools],
   ["Dev and testing tools", devTools],
@@ -24,12 +27,12 @@ const shades = ["", "bg-[#121212]", "bg-[#121212]/45"];
 
 // Software Testing Life Cycle (STLC), in simple words
 const steps = [
-  ["Understand the requirements", "I learn what the feature should do and ask about anything unclear."],
-  ["Plan the testing", "I decide what to test, how to test it and how much time it needs."],
-  ["Write test cases", "I list the steps, test data and expected results."],
-  ["Set up the environment", "I check that the app, accounts and data are ready for testing."],
-  ["Run the tests", "I test, report defects clearly and retest after fixes."],
-  ["Wrap up", "I summarize the results and note what to improve next time."],
+  ["Requirement Analysis", "I review feature requirements, identify testable conditions and clarify ambiguities with stakeholders."],
+  ["Test Planning", "I define the test scope, strategy, priorities and estimated effort."],
+  ["Test Case Development", "I design test cases with clear steps, test data and expected results."],
+  ["Test Environment Setup", "I verify that the environment, user accounts and test data are ready for execution."],
+  ["Test Execution", "I run test cases, document defects with clear reproduction steps, then retest fixes and check for regressions."],
+  ["Test Cycle Closure", "I summarize test results, report outstanding issues and record lessons learned."],
 ];
 
 // Colors: black #121212, off-white #d8d3ce, gray #3a3836
@@ -146,40 +149,20 @@ export default function AboutMe() {
           </div>
 
           <div className="relative min-h-[26rem]">
-            <img
-              src={WORK_PHOTO}
-              alt="Kimberly Nicole at work"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div aria-hidden className="absolute inset-0 grid grid-cols-6 grid-rows-6">
-              {squares.map((shade, i) => (
-                <span key={i} className={`border border-[#d8d3ce]/15 ${shades[shade]}`} />
-              ))}
-            </div>
+            <WorkPhoto src={WORK_PHOTO} alt="Kimberly Nicole at work" />
           </div>
         </section>
 
         {/* Tools */}
-        <section className="overflow-x-auto px-6 py-14 sm:px-12">
-          <div className="mx-auto flex w-max divide-x-2 divide-[#d8d3ce]">
-            {toolGroups.map(([heading, list]) => (
-              <div key={heading} className="px-6 first:pl-0 last:pr-0">
-                <h2 className={`${wide} text-center text-lg text-[#d8d3ce]`}>
-                  <span className="text-[#d8d3ce]">✳</span> {heading}
-                </h2>
-                <ul className="mt-6 flex gap-3">
-                  {list.map((tool) => (
-                    <li key={tool} className="flex w-20 flex-col items-center gap-3">
-                      <span aria-hidden className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-[#d8d3ce] bg-[#1c1b1a] text-xl font-extrabold text-[#d8d3ce]">
-                        {tool.slice(0, 2)}
-                      </span>
-                      <span className="text-sm font-semibold">{tool}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+        <section className="space-y-10 py-14">
+          {toolGroups.map(([heading, list], i) => (
+            <div key={heading}>
+              <h2 className={`${wide} mb-6 text-center text-lg text-[#d8d3ce]`}>
+                 {heading}
+              </h2>
+              <ToolLoop tools={[...list]} direction={i === 0 ? "left" : "right"} />
+            </div>
+          ))}
         </section>
 
         {/* Goals */}
