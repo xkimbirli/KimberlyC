@@ -7,7 +7,7 @@ const wide = "font-extrabold uppercase [font-stretch:125%]";
 
 // Put your two photos in the /public folder, then match these names.
 const HERO_PHOTO = "/White.png";
-const PROFILE_PHOTO = "/niki.jpg";
+const PROFILE_PHOTO = "/niki.png";
 
 const designTools = ["Figma", "Canva", "CapCut", "Photoshop"];
 const devTools = ["VS Code", "GitHub", "Playwright", "Mabl", "Postman", "Jira"];
@@ -16,7 +16,7 @@ const toolGroups = [
   ["Dev and testing tools", devTools],
 ] as const;
 const tools = [...devTools, ...designTools];
-const WORK_PHOTO = "/niki.jpg";
+const WORK_PHOTO = "/niki.png";
 
 // 1 = solid square, 2 = see-through square, 0 = empty (6 columns x 6 rows)
 const squares = "120010201000120200210001102020210102".split("").map(Number);
