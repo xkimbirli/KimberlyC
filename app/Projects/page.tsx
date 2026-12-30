@@ -1,6 +1,6 @@
 import { Archivo } from "next/font/google";
 import NavBar from "../Components/NavBar/page";
-import ProjectFolder from "../../components/ProjectFolder";
+import ProjectsFolderFloat from "../../components/ProjectsFolderFloat";
 
 // Wide grotesque, close to the lettering in the reference
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
@@ -128,7 +128,7 @@ export default function Projects() {
 
           <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(320px,380px)_1fr]">
             <div className="lg:sticky lg:top-24">
-              <ProjectFolder projects={projects} />
+              <ProjectsFolderFloat names={projects.map((p) => p.shortName)} />
             </div>
 
             <ul className="grid gap-x-6 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
