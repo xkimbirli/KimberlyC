@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Archivo } from "next/font/google";
+import { Archivo, Michroma } from "next/font/google";
 import NavBar from "../Components/NavBar/page";
 import GhostCursor from "@/components/GhostCursor";
 
-// "wdth" lets the headline stretch wide, like the reference
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
+const archivo = Archivo({ subsets: ["latin"] });
+const michroma = Michroma({ subsets: ["latin"], weight: "400" });
 
 const EMAIL = "Kimberlynicolecabaylo@gmail.com";
 
@@ -16,7 +16,11 @@ const details = [
   { label: "Replies", value: "Within 1 to 2 days" },
 ];
 
-const wide = { fontStretch: "125%" };
+// TODO: replace with your own profile names
+const contacts = [
+  { label: "LinkedIn", value: "Kimberly C." },
+  { label: "Facebook", value: "Kimberly Cabaylo" },
+];
 
 const focusRing =
   "focus-visible:outline focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-[#d8d2ce]";
@@ -47,59 +51,60 @@ export default function ContactMe() {
           <NavBar />
         </div>
 
-        {/* Hero: big type behind, your photo on the right */}
-        <section className="relative min-h-[40rem] lg:min-h-screen">
+        {/* Email */}
+        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-8 sm:py-24">
           <h1
-            style={wide}
-            className="px-4 pt-6 text-[clamp(2.5rem,12vw,12rem)] font-black uppercase leading-[0.88] tracking-tight sm:px-8"
+            className={`${michroma.className} text-3xl uppercase leading-tight sm:text-6xl lg:text-7xl`}
           >
-            <span className="block">Contact</span>
-            <span className="block">me</span>
-            <span className="block">&amp; say hi</span>
+            Get in touch
           </h1>
 
-          {/* Use a cut-out PNG (transparent background) at /public/KIM.png */}
-          <img
-            src="/KIM.png"
-            alt="Kim"
-            className="pointer-events-none absolute bottom-0 right-0 z-10 h-[70%] max-w-[85%] object-contain object-right-bottom grayscale sm:right-8 lg:h-[70%] lg:max-w-[50%]"
-          />
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 z-10 h-40 bg-gradient-to-t from-[#131313] to-transparent"
-          />
-        </section>
+          <div className="mt-12 grid gap-12 lg:grid-cols-2">
+            {/* Left: email as plain text, not a link */}
+            <div className="min-w-0">
+              <p className="font-mono text-xs uppercase tracking-widest text-[#d8d2ce]/60">
+                Direct line
+              </p>
+              <p className="mt-3 break-all text-xl sm:text-3xl lg:text-2xl xl:text-3xl">{EMAIL}</p>
 
-        {/* Email */}
-        <section className="px-4 py-24 sm:px-8">
-          <h2 style={wide} className="text-4xl font-black uppercase leading-none sm:text-7xl">
-            Get in touch
-          </h2>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className={`mt-6 rounded-full border-2 border-[#d8d2ce] px-8 py-3 font-bold uppercase transition-colors hover:bg-[#d8d2ce] hover:text-[#131313] ${focusRing}`}
+              >
+                {status === "copied" ? "Email copied" : "Copy email"}
+              </button>
+              <p role="status" className="mt-3 min-h-6 text-sm">
+                {status === "failed" && `Couldn’t copy. My email is ${EMAIL}`}
+              </p>
+            </div>
 
-          {/* Plain text, not a link */}
-          <p className="mt-10 break-all border-y-2 border-[#d8d2ce] py-8 text-xl font-bold sm:px-4 sm:text-4xl">
-            {EMAIL}
-          </p>
+            {/* Right: plain table, nothing clickable */}
+            <table className="w-full self-start border-t border-[#d8d2ce]/30">
+              <caption className="sr-only">Contact details</caption>
+              <tbody>
+                {contacts.map((item) => (
+                  <tr key={item.label} className="border-b border-[#d8d2ce]/30">
+                    <th scope="row" className="py-5 pr-4 text-left text-lg font-bold sm:text-2xl">
+                      {item.label}
+                    </th>
+                    <td className="break-all py-5 text-right font-mono text-xs tracking-wider text-[#d8d2ce]/70 sm:text-sm">
+                      {item.value}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
 
-          <button
-            type="button"
-            onClick={copyEmail}
-            className={`mt-6 rounded-full border-2 border-[#d8d2ce] px-8 py-3 font-bold uppercase transition-colors hover:bg-[#d8d2ce] hover:text-[#131313] ${focusRing}`}
-          >
-            {status === "copied" ? "Email copied" : "Copy email"}
-          </button>
-          <p role="status" className="mt-3 min-h-6 text-sm">
-            {status === "failed" && `Couldn’t copy. My email is ${EMAIL}`}
-          </p>
-
-          <dl className="mt-12">
+          <dl className="mt-16 border-t border-[#d8d2ce]/30">
             {details.map((item) => (
               <div
                 key={item.label}
                 className="flex flex-col gap-2 border-b border-[#d8d2ce]/30 py-6 md:flex-row md:items-baseline md:justify-between"
               >
-                <dt className="text-[#d8d2ce]/60">{item.label}</dt>
-                <dd style={wide} className="text-2xl font-extrabold uppercase md:text-right md:text-4xl">
+                <dt className="text-lg font-bold sm:text-2xl">{item.label}</dt>
+                <dd className="font-mono text-xs tracking-wider text-[#d8d2ce]/70 sm:text-sm md:text-right">
                   {item.value}
                 </dd>
               </div>
