@@ -87,7 +87,7 @@ const education = [
 const events = [
   ["October 2025 – October 2026", "Software Research Group (SRG)", "Served as Internal Lead and Quality Assurance Tester.", "1.PNG"],
   ["May 2026", "Sheet Savvy: Excel and Google Sheets for Data Mastery", "Served as a resource speaker on using Excel and Google Sheets to work with data.", "2.png"],
-  ["September 2026", "White Cloak Launchpad Program", "Took part in the Product Analyst Challenge.", "3.png"],
+  ["September 2026", "White Cloak Launchpad Program", "Took part in the Product Analyst Challenge.", "3.PNG"],
   ["October 2026", "SRG 12th Gen Turnover", "Joined the turnover ceremony of SRG’s 12th generation.", "4.png"],
   ["October 2026", "Graduation", "Graduated in Information Technology from the Polytechnic University of the Philippines – Quezon City.", "5.png"],
 ];
