@@ -1,9 +1,11 @@
-import { Archivo } from "next/font/google";
+import { Instrument_Sans, Michroma, JetBrains_Mono } from "next/font/google";
 import NavBar from "../Components/NavBar/page";
 import ProjectsFolderFloat from "../../components/ProjectsFolderFloat";
 
-// Wide grotesque, close to the lettering in the reference
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
+// Same fonts as the About page: body, wide headings and small labels
+const body = Instrument_Sans({ subsets: ["latin"] });
+const display = Michroma({ subsets: ["latin"], weight: "400" });
+const mono = JetBrains_Mono({ subsets: ["latin"] });
 
 const projects = [
   {
@@ -40,27 +42,27 @@ const projects = [
     name: "PDFy",
     shortName: "PDFy",
     role: "Developer",
-    points: ["Learning modules on why sleep matters and how to sleep well", "Sleep tracking to help users monitor their rest", "Music features to help users relax before bed"],
+    points: ["Developed core system features for an AI-powered application that extracts key information and generates concise notes from uploaded PDF documents.", "Implemented natural language processing (NLP) functionalities to support automated summarization and question-based content retrieval.", "Integrated document upload and processing modules to enable efficient extraction of relevant text and key points.", "Tested and optimized system performance to ensure accurate summarization and reliable user interaction."],
     image: "",
     link: "",
-    summary: "A mobile sleep tracker that helps users understand the importance of sleep and build better sleep habits.",
-    tags: "Mobile app, Developer",
+    summary: "An AI-powered application that turns uploaded PDF documents into concise notes.",
+    tags: "AI, NLP, Summarization, PDF processing",
   },
   {
     name: "Faith Hope Love Website Enhancement",
     shortName: "FHL Website",
     role: "Project Manager / Quality Assurance",
-    points: ["Planned the website enhancements", "Tested the updated features through QA", "Logged defects and verified fixes"],
+    points: ["Managed planning and execution of website enhancements to improve functionality, usability, and performance.", "Collaborated with developers and stakeholders to identify enhancement requirements and improvement areas.", "Developed and executed test cases, documented defects, and verified fixes to maintain system quality.", "Monitored project progress and coordinated team communication to ensure timely delivery of enhancements."],
     image: "",
     link: "",
     summary: "Planning and quality assurance for enhancements to the Faith Hope Love website.",
     tags: "Project planning, Jira, Test Plan, Test Cases, Test Report, Website, Figma",
   },
   {
-    name: "GFMIC Learning Management System with Mentorship and Peer Matching",
+    name: "GFMIC Learning Management System Integrated with Mentorship and Peer Matching System",
     shortName: "GFMIC LMS",
     role: "Project Manager / Business Analyst",
-    points: ["Gathered requirements and defined workflows", "Managed schedules, scope and team communication", "Wrote user stories and supported UAT"],
+    points: ["Led project planning and coordination to ensure timely completion of milestones and alignment with project goals.", "Gathered and analyzed business requirements through stakeholder consultations to define system features and workflows.", "Developed project schedules, monitored progress, and ensured adherence to timelines and project scope.", "Coordinated communication among stakeholders, developers, and testers to support accurate implementation of requirements.", "Prepared and maintained key documentation, including business requirements, user stories, and process workflows.", "Supported requirement validation and user acceptance testing (UAT) to confirm system functionality and business alignment."],
     image: "",
     link: "",
     summary: "A learning management system with mentorship and peer matching.",
@@ -70,17 +72,17 @@ const projects = [
     name: "PUP Smart Track",
     shortName: "Smart Track",
     role: "Quality Assurance",
-    points: ["Wrote and ran detailed test cases", "Documented and tracked bugs", "Validated fixes with developers"],
+    points: ["Developed and executed detailed test cases to ensure system functionality and reliability.", "Identified, documented, and tracked bugs to improve overall system quality.", "Collaborated with the development team to validate fixes and enhancements."],
     image: "",
     link: "",
     summary: "Testing to keep the system working reliably.",
     tags: "Test Plan, Test cases, Test Report, UAT, Bug tracking",
   },
   {
-    name: "BITBO Portal and Content Management System",
+    name: "BITBO Portal",
     shortName: "BITBO Portal",
     role: "Frontend Developer",
-    points: ["Added interactive features and refined visuals", "Designed layouts for easier navigation and reading", "Worked with the team to improve speed and reliability"],
+    points: ["Converted Figma prototypes into fully responsive, production-ready designs, integrating interactive features and refined visuals optimized for multiple device types.", "Developed user-friendly layouts and component pages that enhanced navigation flow and improved the clarity and readability of presented data.", "Worked closely with team members to iteratively enhance system performance, leading to improved speed, reliability, and overall user experience."],
     image: "",
     link: "",
     summary: "Turned Figma prototypes into responsive, production-ready pages.",
@@ -110,7 +112,7 @@ const projects = [
 
 export default function Projects() {
   return (
-    <div className={`${archivo.className} min-h-screen bg-[#121212] text-[#d8d2d0]`}>
+    <div className={`${body.className} min-h-screen bg-[#121212] text-[#d8d2d0]`}>
       <main className="min-h-screen w-full">
         {/* Sticky navbar */}
         <div className="sticky top-0 z-50 bg-[#121212]">
@@ -118,11 +120,11 @@ export default function Projects() {
         </div>
 
         <div className="px-6 py-10 sm:px-12">
-          <h1 className="text-[clamp(2.25rem,11vw,10rem)] font-extrabold uppercase leading-[0.85] tracking-tight [font-stretch:125%]">
+          <h1 className={`${display.className} text-[clamp(1.75rem,9vw,8rem)] uppercase leading-tight`}>
             Projects
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg uppercase">
+          <p className={`${mono.className} mt-6 max-w-xl text-sm uppercase tracking-[0.2em]`}>
             / Work I’ve built, managed and tested
           </p>
 
@@ -154,15 +156,15 @@ export default function Projects() {
 
                     {/* front flap */}
                     <div className="relative -mt-4 flex min-h-44 flex-col rounded-2xl border-t border-[#d8d2d0]/25 bg-[#1f1e1e] p-5 shadow-[0_-6px_12px_rgba(0,0,0,0.35)]">
-                      <h2 className="text-xl font-extrabold uppercase leading-none [font-stretch:115%]">{project.shortName}</h2>
+                      <h2 className={`${display.className} break-words text-base uppercase leading-snug`}>{project.shortName}</h2>
                       {project.name !== project.shortName && (
                         <p className="mt-2 text-xs leading-snug text-[#d8d2d0]/70">{project.name}</p>
                       )}
-                      <p className="mt-2 text-sm font-semibold uppercase">/ {project.role}</p>
+                      <p className={`${mono.className} mt-2 text-xs uppercase tracking-[0.15em]`}>/ {project.role}</p>
 
                       <div className="mt-auto flex flex-wrap gap-1.5 pt-4">
                         {project.tags.split(", ").map((tag) => (
-                          <span key={tag} className="rounded-full border border-[#d8d2d0]/40 px-2.5 py-0.5 text-xs">{tag}</span>
+                          <span key={tag} className={`${mono.className} rounded-full border border-[#d8d2d0]/40 px-2.5 py-0.5 text-[0.7rem]`}>{tag}</span>
                         ))}
                       </div>
 
